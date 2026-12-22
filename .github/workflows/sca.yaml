@@ -1,0 +1,33 @@
+name: Static code analysis
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 7.4
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, fileinfo, json
+          coverage: none
+
+      - run: composer update --no-progress --classmap-authoritative
+
+      - run: composer validate --strict
+
+      - run: composer install
+
+      - run: composer cs:fix:dry
+
+      - run: composer cs:sniffer
+
+      - run: composer phpstan

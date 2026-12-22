@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ruleset name="Tpay Standard">
+    <description>Tpay PHPCS coding standard</description>
+
+    <arg name="extensions" value="php"/>
+
+    <file>./</file>
+
+    <exclude-pattern>/_dev/</exclude-pattern>
+    <exclude-pattern>/vendor/</exclude-pattern>
+    <exclude-pattern>/lang/</exclude-pattern>
+    <exclude-pattern>/views/</exclude-pattern>
+    <!-- declarations for PHPStan only (several namespaces in one file), never loaded -->
+    <exclude-pattern>/.dev-tools/phpstan-stubs.php</exclude-pattern>
+    <rule ref="PSR1">
+        <exclude name="PSR1.Methods.CamelCapsMethodName"/>
+    </rule>
+    <!-- tests/: stubs of global WordPress / WooCommerce classes (WC_Order...) and helper classes next to a test case -->
+    <rule ref="PSR1.Classes.ClassDeclaration">
+        <exclude-pattern>/tests/</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Classes.ValidClassName">
+        <exclude-pattern>/tests/</exclude-pattern>
+    </rule>
+</ruleset>

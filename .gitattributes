@@ -1,0 +1,13 @@
+/tests export-ignore
+/phpunit.xml.dist export-ignore
+# development files are not part of the release ZIP (git archive HEAD)
+/.dev-tools export-ignore
+/.github export-ignore
+/.phive export-ignore
+/.php-cs-fixer.php export-ignore
+/.phpcs.xml export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/_dev export-ignore
+/cache export-ignore
+/composer.lock export-ignore

@@ -1,0 +1,20 @@
+includes:
+  - ../vendor/szepeviktor/phpstan-wordpress/extension.neon
+  - phpstan-baseline.neon
+
+parameters:
+  bootstrapFiles:
+    - ../vendor/autoload.php
+  scanFiles:
+    - ../vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+    - phpstan-stubs.php
+  level: 5
+  paths:
+    - ../
+  excludePaths:
+    - ../.dev-tools/
+    - ../_dev/
+    - ../cache/
+    - ../tests/
+    - ../vendor/
+    - ../vendor_prefixed/

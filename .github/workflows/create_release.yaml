@@ -1,0 +1,151 @@
+name: Create release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to create (X.Y.Z)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate input
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Validate version
+        env:
+          # Only ever referenced as quoted "$RELEASE_VERSION".
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version (expected X.Y.Z)"
+            exit 1
+          fi
+
+  phive:
+    name: Install tools
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - name: Install tools
+        uses: ngmy/phive-install-action@71d6a786bec7f3012a8a1125bdb712a5eb4c607c # master @ 2026-12-15 (= tag 0.13.0)
+      - name: Upload tools to artifact store
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tools
+          path: .dev-tools/tools
+          include-hidden-files: true
+
+  create_release:
+    needs: [validate, phive]
+    # A release (tag + ZIP) is built only from the default branch.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create tag + GitHub release
+    env:
+      # Validated in job "validate"; only referenced as quoted "$RELEASE_VERSION".
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Validate version
+        run: |
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid version (expected X.Y.Z)"
+            exit 1
+          fi
+
+      - name: Checkout source
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+
+      - name: Check version in tpay.php
+        run: |
+          count="$(grep -cF -- "$RELEASE_VERSION" tpay.php || true)"
+          if [ "$count" != 2 ]; then
+            echo "::error::Version not found exactly twice in tpay.php"
+            exit 1
+          fi
+
+      - name: Check Changelog
+        run: |
+          count="$(grep -cF -- "## [$RELEASE_VERSION]" CHANGELOG.md || true)"
+          if [ "$count" != 1 ]; then
+            echo "::error::Version heading '## [$RELEASE_VERSION]' not found exactly once in CHANGELOG.md"
+            exit 1
+          fi
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 7.1
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - run: composer install --prefer-dist --optimize-autoloader --no-dev --no-scripts
+
+      - name: Download tools from artifact store
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: tools
+          path: .dev-tools/tools
+      - name: Set tools as an executable
+        run: find .dev-tools/tools -type f -print0 | xargs -0 chmod +x
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 8.2
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - run: cd .dev-tools && tools/php-scoper add-prefix -fq --config=./scoper.inc.php
+
+      - run: git archive --output=tpay-woocommerce.zip HEAD
+
+      - run: rm -rf vendor/paragonie
+      - run: rm -rf vendor/phpseclib
+      - run: rm -rf vendor/psr
+
+      - run: composer dump-autoload
+
+      - name: Normalize file permissions (N-04, no group/world-writable files in the ZIP)
+        run: |
+          find vendor vendor_prefixed -type d -exec chmod 755 {} +
+          find vendor vendor_prefixed -type f -exec chmod 644 {} +
+
+      - run: zip -ur tpay-woocommerce.zip vendor/
+
+      - run: zip -ur tpay-woocommerce.zip vendor_prefixed/
+
+      - name: Check release ZIP (N-04)
+        run: sh .dev-tools/check-release-zip.sh tpay-woocommerce.zip
+
+      # The plugin supports PHP >= 7.1, but php-scoper runs on PHP 8.2: check what was built on the oldest PHP.
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 7.1
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - name: Check the built plugin on the minimum supported PHP (lint + autoload of the SDK)
+        run: sh .dev-tools/check-php-compat.sh vendor vendor_prefixed includes views tpay.php tpay-functions.php
+
+      - name: Create Github release
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          tag: ${{ env.RELEASE_VERSION }}
+          name: "v${{ env.RELEASE_VERSION }}"
+          # Tag the exact commit the artifact was built from.
+          commit: ${{ github.sha }}
+          generateReleaseNotes: true
+          artifacts: tpay-woocommerce.zip

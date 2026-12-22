@@ -1,0 +1,113 @@
+name: Pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phive:
+    name: Install tools
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - name: Install tools
+        uses: ngmy/phive-install-action@71d6a786bec7f3012a8a1125bdb712a5eb4c607c # master @ 2026-12-15 (= tag 0.13.0)
+      - name: Upload tools to artifact store
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tools
+          path: .dev-tools/tools
+          include-hidden-files: true
+
+  check:
+    needs: phive
+    runs-on: ubuntu-latest
+    # Runs code from the PR (composer, php-scoper): read-only token.
+    permissions:
+      contents: read
+    outputs:
+      artifact-url: ${{ steps.plugin-upload.outputs.artifact-url }}
+
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 7.1
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - run: composer install --no-dev
+
+      - name: Download tools from artifact store
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: tools
+          path: .dev-tools/tools
+      - name: Set tools as an executable
+        run: find .dev-tools/tools -type f -print0 | xargs -0 chmod +x
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 8.2
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - run: cd .dev-tools && tools/php-scoper add-prefix -fq --config=./scoper.inc.php
+
+      - run: git archive --output=tpay-woocommerce.zip HEAD
+
+      - run: rm -rf vendor/paragonie
+      - run: rm -rf vendor/phpseclib
+      - run: rm -rf vendor/psr
+
+      - run: composer dump-autoload
+
+      - name: Normalize file permissions (N-04, no group/world-writable files in the ZIP)
+        run: |
+          find vendor vendor_prefixed -type d -exec chmod 755 {} +
+          find vendor vendor_prefixed -type f -exec chmod 644 {} +
+
+      - run: zip -ur tpay-woocommerce.zip vendor/
+
+      - run: zip -ur tpay-woocommerce.zip vendor_prefixed/
+
+      - name: Check release ZIP (N-04)
+        run: sh .dev-tools/check-release-zip.sh tpay-woocommerce.zip
+
+      # The plugin supports PHP >= 7.1, but php-scoper runs on PHP 8.2: check what was built on the oldest PHP.
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: 7.1
+          extensions: none, curl, dom, mbstring, simplexml, tokenizer, xml, xmlwriter, json, fileinfo
+          coverage: none
+
+      - name: Check the built plugin on the minimum supported PHP (lint + autoload of the SDK)
+        run: sh .dev-tools/check-php-compat.sh vendor vendor_prefixed includes views tpay.php tpay-functions.php
+
+      - run: mkdir plugin && unzip tpay-woocommerce.zip -d plugin
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: plugin-upload
+        with:
+          name: 'tpay-woocommerce'
+          path: 'plugin/'
+
+  comment:
+    needs: check
+    runs-on: ubuntu-latest
+    # Only posts the comment; does not check out or run code from the PR.
+    permissions:
+      pull-requests: write # mshick/add-pr-comment
+    steps:
+      - uses: mshick/add-pr-comment@b8f338c590a895d50bcbfa6c5859251edc8952fc # v2
+        with:
+          message: |
+            Tpay Woocommerce plugin - ${{ needs.check.outputs.artifact-url }}

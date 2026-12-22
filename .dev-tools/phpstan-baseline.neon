@@ -1,0 +1,136 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Strict comparison using \\=\\=\\= between int and string\\|null will always evaluate to false\\.$#"
+			count: 1
+			path: ../includes/Blocks/TpayGenericBlock.php
+
+		-
+			message: "#^Call to an undefined method WC_Data_Store\\:\\:get_zones\\(\\)\\.$#"
+			count: 1
+			path: ../includes/Helpers/ShippingHelper.php
+
+		-
+			message: "#^Property Tpay\\\\Tpay\\:\\:\\$unset_banks is never read, only written\\.$#"
+			count: 1
+			path: ../includes/Tpay.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of method WC_Data\\:\\:update_meta_data\\(\\) expects array\\|string, int given\\.$#"
+			count: 1
+			path: ../includes/TpayBlik.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of method WC_Data\\:\\:update_meta_data\\(\\) expects array\\|string, int\\<1, max\\> given\\.$#"
+			count: 2
+			path: ../includes/TpayBlik.php
+
+		-
+			message: "#^Action callback returns bool but should not return anything\\.$#"
+			count: 1
+			path: ../includes/TpayGateways.php
+
+		-
+			message: "#^Call to an undefined method object\\:\\:set_data\\(\\)\\.$#"
+			count: 2
+			path: ../includes/TpayGateways.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: ../includes/TpayGateways.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 1
+			path: ../includes/TpayGateways.php
+
+		-
+			message: "#^Ternary operator condition is always true\\.$#"
+			count: 1
+			path: ../includes/TpayGateways.php
+
+		-
+			message: "#^Action callback returns bool but should not return anything\\.$#"
+			count: 1
+			path: ../includes/TpaySF.php
+
+		-
+			message: "#^If condition is always true\\.$#"
+			count: 1
+			path: ../includes/TpaySettings.php
+
+		-
+			message: "#^Parameter \\#3 \\$callback of function add_settings_section expects callable\\(\\)\\: mixed, array\\{\\} given\\.$#"
+			count: 1
+			path: ../includes/TpaySettings.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: ../tpay-functions.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/agreements.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/blik-bnpl.php
+
+		-
+			message: "#^Variable \\$description might not be defined\\.$#"
+			count: 1
+			path: ../views/html/blik-bnpl.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/blik0.php
+
+		-
+			message: "#^Variable \\$alias might not be defined\\.$#"
+			count: 1
+			path: ../views/html/blik0.php
+
+		-
+			message: "#^Undefined variable\\: \\$this$#"
+			count: 1
+			path: ../views/html/pbl.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/pbl.php
+
+		-
+			message: "#^Variable \\$this might not be defined\\.$#"
+			count: 6
+			path: ../views/html/pbl.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/pekao.php
+
+		-
+			message: "#^Variable \\$list might not be defined\\.$#"
+			count: 1
+			path: ../views/html/pekao.php
+
+		-
+			message: "#^Variable \\$agreements might not be defined\\.$#"
+			count: 1
+			path: ../views/html/sf.php
+
+		-
+			message: "#^Variable \\$cards might not be defined\\.$#"
+			count: 1
+			path: ../views/html/sf.php
+
+		-
+			message: "#^Variable \\$this might not be defined\\.$#"
+			count: 2
+			path: ../views/html/sf.php

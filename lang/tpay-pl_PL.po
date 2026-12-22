@@ -1,0 +1,619 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tpay Payment Gateway\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-12-02 01:33+0000\n"
+"PO-Revision-Date: 2024-09-27 13:10+0200\n"
+"Last-Translator: dqw dqw\n"
+"Language-Team: Polski\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10 >= 2 && n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
+"X-Generator: Poedit 3.4.4\n"
+"X-Loco-Version: 2.6.2; wp-6.1.1\n"
+"X-Domain: tpay\n"
+
+#: includes/TpaySettings.php:230
+msgid "Amount"
+msgstr "Kwota"
+
+msgid "I understand"
+msgstr "Rozumiem"
+
+msgid "You do not need to enter the BLIK code, because you linked your account to this device during one of the previous payments. The payment still requires confirmation in the app."
+msgstr "Nie musisz wpisywać kodu bo powiązałeś swoje konto z tym urządzeniem przy innej płatności. Płatność nadal wymaga potwierdzenia w aplikacji."
+
+msgid "MID number"
+msgstr "Numer MID"
+
+msgid "MID domain"
+msgstr "Domena MID"
+
+msgid "In order to purchase a subscription service, you must agree to save the card."
+msgstr "W celu zakupu usługi subskrypcyjnej należy wyrazić zgodę na zapisanie karty."
+
+msgid "Percentage fee"
+msgstr "Dodatkowa kwota %"
+
+msgid "Enter the correct card details"
+msgstr "Wpisz poprawne dane karty"
+
+msgid "BLIK user or system timeout"
+msgstr "Wystąpił problem z połączeniem, spróbuj ponownie za chwilę"
+
+msgid "Amount fee"
+msgstr "Dodatkowa kwota"
+
+msgid "Client ID"
+msgstr "Client ID"
+
+msgid "BLIK insufficient funds / user authorization error"
+msgstr "Niewystarczająca ilość środków na pokrycie transakcji"
+
+msgid "Invalid BLIK six-digit code"
+msgstr "Podano błędy kod BLIK"
+
+msgid "Blik code is too short"
+msgstr "Podany kod BLIK jest za krótki. Spróbuj ponownie"
+
+msgid "BLIK payment declined by user"
+msgstr "Autoryzacja transakcji została odrzucona przez użytkownika"
+
+#: includes/TpaySettings.php:32
+msgid "API key"
+msgstr "Klucz API"
+
+#: includes/TpaySettings.php:33
+msgid "You find in Merchant's Panel: Integration -> API -> Open Api Keys section"
+msgstr "Znajdziesz w Panelu Akceptanta: Integracje -> API -> sekcja Klucze do nowego Open Api"
+
+#: includes/TpaySettings.php:37 includes/TpaySettings.php:38
+msgid "Secret"
+msgstr "Secret"
+
+#: includes/WC_TpayGateways.php:116
+msgid "Blik payment"
+msgstr "Płatność Blik"
+
+#: includes/helpers/GatewayHelper.php:232
+msgid "BLIK system general error"
+msgstr "Wystąpił błąd systemowy, spróbuj ponownie za chwilę"
+
+#: includes/helpers/GatewayHelper.php:234
+msgid "BLIK system or user timeout"
+msgstr "Wystąpił problem z połączeniem, spróbuj ponownie za chwilę"
+
+#: views/html/sf.php:6
+msgid "Card number"
+msgstr "Numer karty"
+
+#: includes/WC_TpayGateways.php:110
+msgid "Choose payment method."
+msgstr "Wybierz metodę płatności."
+
+#: includes/Tpay.php:43 includes/Tpay.php:44
+msgid "Custom order of displayed banks. Separate the values with a comma"
+msgstr "Własna kolejność wyświetlanych banków. Wartości oddziel przecinkiem"
+
+#: includes/Tpay.php:41
+msgid "Custom order"
+msgstr "Własna kolejność"
+
+msgid "Launch payment"
+msgstr "Uruchom płatność"
+
+#: views/html/sf.php:18
+msgid "CVC"
+msgstr "CVC"
+
+#. id
+#: includes/TpaySettings.php:121
+msgid "Successful payment status"
+msgstr "Domyślny status po opłaceniu"
+
+#: includes/WC_TpayGateways.php:273
+msgid "Description of Tpay Payment Gateway that users sees on Checkout page."
+msgstr "Opis bramki płatności Tpay, widoczny na stronie zamówienia."
+
+#: includes/WC_TpayGateways.php:271
+msgid "Description"
+msgstr "Opis"
+
+#: includes/TpaySettings.php:229
+msgid "Disabled"
+msgstr "Wyłączony"
+
+#: includes/TpayBlik.php:50
+msgid "Enable"
+msgstr "Włącz"
+
+#: includes/TpayBlik.php:49
+msgid "Enable Blik lvl 0"
+msgstr "BLIK LVL 0"
+
+msgid "Allows to enter blik code on the order page"
+msgstr "Zezwala na wpisywanie kodu blik na stronie zamówienia"
+
+msgid "You find in Merchant's Panel: Credit card payments -> API"
+msgstr "Znajdziesz w Panelu Akceptanta: Płatności kartami -> API"
+
+#. id
+#: includes/TpaySettings.php:128
+msgid "Enable fee"
+msgstr "Dodatkowa kwota"
+
+#: includes/WC_TpayGateways.php:279
+msgid "Enable for shipping methods"
+msgstr "Włącz dla podanych metod dostawy"
+
+#: includes/WC_TpayGateways.php:199
+msgid "Enable Tpay payment method"
+msgstr "Włącz płatność Tpay"
+
+#: views/html/blik0.php:30
+msgid "Enter BLIK code"
+msgstr "Wpisz kod BLIK"
+
+#: views/html/blik0.php:41
+msgid "Pay with BLIK code"
+msgstr "Płatność kodem BLIK"
+
+#: includes/TpayBlik.php:87 includes/helpers/GatewayHelper.php:98
+msgid "Enter Blik code"
+msgstr "Wpisz kod BLIK"
+
+#: views/html/sf.php:12
+msgid "Expiry date"
+msgstr "Data ważności"
+
+#: views/html/sf.php:31
+msgid "Enter your payment card details below"
+msgstr "Wpisz poniżej dane swojej karty płatniczej"
+
+#: views/html/sf.php:58
+msgid "The CVV2/CVC2 code is a 3-digit number located on the back of Mastercard and Visa cards."
+msgstr "Kod CVV2/CVC2 to 3-cyfrowy numer znajdujący się na odwrocie kart Mastercard i Visa."
+
+#: includes/WC_TpayGateways.php:122
+msgid "Google Pay"
+msgstr "Google Pay"
+
+#. Author URI of the plugin
+msgid "http://www.tpay.com"
+msgstr "http://www.tpay.com"
+
+#. URI of the plugin
+msgid "https://tpay.com"
+msgstr "https://tpay.com"
+
+#: views/html/blik0.php:10
+msgid "I pay with BLIK from saved account"
+msgstr "Płatność BLIK bez wpisywania kodu"
+
+#: includes/WC_TpayGateways.php:284
+msgid "If Tpay is only available for certain methods, set it up here. Leave blank to enable for all methods."
+msgstr "Jeśli Tpay jest dostępny tylko dla niektórych metod dostawy, ustaw go tutaj. Pozostaw puste, aby włączyć dla wszystkich metod dostawy."
+
+#: includes/WC_TpayGateways.php:201
+msgid "If you do not already have Tpay account, <a href=\"https://register.tpay.com/\" target=\"_blank\">please register</a>."
+msgstr "Jeśli nie masz konta Tpay- <a href=\"https://register.tpay.com/\">zarejestruj się.</a>."
+
+#: includes/WC_TpayGateways.php:134
+msgid "Installments"
+msgstr "Raty"
+
+#. Author of the plugin
+msgid "Krajowy Integrator Płatności S.A."
+msgstr "Krajowy Integrator Płatności S.A."
+
+#: includes/WC_TpayGateways.php:96
+msgid "Official Tpay payment gateway for WooCommerce."
+msgstr "Oficjalna bramka płatności Tpay."
+
+#: includes/WC_TpayGateways.php:115
+msgid "Online payment by BLIK"
+msgstr "Płatność BLIK"
+
+#: includes/WC_TpayGateways.php:139
+msgid "Online payment by Credit Card"
+msgstr "Płatność kartą na stronie tpay.com"
+
+#: includes/WC_TpayGateways.php:145
+msgid "Online payment by Credit Card SF"
+msgstr "Płatność kartą na stronie sklepu"
+
+#: includes/WC_TpayGateways.php:121
+msgid "Online payment by Google Pay"
+msgstr "Płatność przez Google Pay"
+
+#: includes/WC_TpayGateways.php:133
+msgid "Online payment by installments"
+msgstr "Płatność ratalna"
+
+#: includes/WC_TpayGateways.php:109
+msgid "Online payment by Tpay"
+msgstr "Płatność przez Tpay"
+
+#: includes/WC_TpayGateways.php:127
+msgid "Online payment by Twisto"
+msgstr "Płatność przez Twisto"
+
+#: includes/TpaySF.php:29 includes/WC_TpayGateways.php:335
+msgid "Order"
+msgstr "Zamówienie"
+
+#: includes/helpers/GatewayHelper.php:230
+msgid "Other error"
+msgstr "Inny błąd"
+
+#: views/html/sf.php:31
+msgid "Pay by saved card"
+msgstr "Zapłać zapisaną kartą"
+
+#: includes/helpers/GatewayHelper.php:231
+msgid "Payment declined by user"
+msgstr "Płatność anulowana przez użytkownika"
+
+#: includes/TpayBlik.php:99 includes/TpayBlik.php:134 includes/TpayCC.php:49
+#: includes/TpayInstallments.php:55 includes/TpayGPay.php:56
+#: includes/TpaySF.php:198 includes/TpayTwisto.php:55 includes/Tpay.php:85
+msgid "Payment error"
+msgstr "Błąd płatności"
+
+#: includes/TpaySettings.php:231
+msgid "Percentage"
+msgstr "Procentowo"
+
+#: includes/TpaySF.php:133 includes/TpaySF.php:134
+msgid "RSA key"
+msgstr "Klucz RSA"
+
+#: views/html/sf.php:26
+msgid "Save card"
+msgstr "Zapisz kartę"
+
+#: includes/TpaySettings.php:28
+msgid "Security code"
+msgstr "Kod bezpieczeństwa"
+
+#: includes/Tpay.php:61
+msgid "Select a bank"
+msgstr "Wybierz bank"
+
+#: includes/WC_TpayGateways.php:289
+msgid "Select shipping methods"
+msgstr "Wybierz metody dostawy"
+
+#: includes/TpaySettings.php:23
+msgid "Seller ID"
+msgstr "ID sprzedawcy"
+
+#: includes/Tpay.php:51
+msgid "Show"
+msgstr "Pokaż"
+
+#: includes/Tpay.php:48
+msgid "Show inactive methods"
+msgstr "Pokaż nieaktywne metody płatności"
+
+#: includes/Tpay.php:50
+msgid "Show inactive payment methods as grayed out"
+msgstr "Pokaż nieaktywne metody płatności jako wyszarzone"
+
+#: includes/TpaySettings.php:29
+msgid "You find in Merchant's Panel: Settings -> Notifications"
+msgstr "Znajdziesz w Panelu Akceptanta: Ustawienia -> Powiadomienia"
+
+#: includes/WC_TpayGateways.php:208
+msgid "Title of Tpay Payment Gateway that users sees on Checkout page."
+msgstr "Tytuł bramki płatności Tpay, widoczny na stronie zamówienia."
+
+msgid "Function uses data from Tpay Settings"
+msgstr "Funkcja pobiera dane z Ustawień Tpay"
+
+#: includes/WC_TpayGateways.php:206
+msgid "Title"
+msgstr "Nazwa"
+
+#: includes/WC_TpayGateways.php:108
+msgid "Tpay banks list"
+msgstr "Tpay lista banków"
+
+#: includes/WC_TpayGateways.php:114
+msgid "Tpay Blik"
+msgstr "Blik"
+
+#. id
+#: includes/TpaySettings.php:100
+msgid "Tpay config global"
+msgstr "Ustawienia globalne Tpay"
+
+#: includes/WC_TpayGateways.php:144
+msgid "Tpay Credit Card SF"
+msgstr "Karta kredytowa (strona zamówienia)"
+
+#: includes/WC_TpayGateways.php:138
+msgid "Tpay Credit Card standard"
+msgstr "Karta kredytowa (strona tpay.com)"
+
+#: includes/WC_TpayGateways.php:120
+msgid "Tpay Google Pay"
+msgstr "Płatność Google Pay"
+
+#: includes/WC_TpayGateways.php:132
+msgid "Tpay Installments"
+msgstr "Raty Tpay"
+
+#. Name of the plugin
+msgid "Tpay Payment Gateway"
+msgstr "Płatności Tpay"
+
+#. Description of the plugin
+msgid "Tpay payment gateway for WooCommerce"
+msgstr "Bramka płatności Tpay dla Woocommerce"
+
+#. page_title
+#: includes/TpaySettings.php:54 includes/TpaySettings.php:55
+#: includes/TpaySettings.php:71
+msgid "Tpay settings"
+msgstr "Ustawienia Tpay"
+
+#: includes/WC_TpayGateways.php:126
+msgid "Tpay Twisto"
+msgstr "Twisto"
+
+#: includes/WC_TpayGateways.php:235
+msgid "Pekao Installments"
+msgstr "Raty Pekao"
+
+#: includes/TpaySettings.php:41 includes/TpaySettings.php:42
+msgid "Transaction title"
+msgstr "Tytuł transakcji"
+
+#: includes/WC_TpayGateways.php:128
+msgid "Twisto"
+msgstr "Twisto"
+
+#: includes/TpayBlik.php:180 includes/TpaySF.php:221
+#: includes/WC_TpayGateways.php:369
+msgid "Unable to create transaction"
+msgstr "Nie udało się utworzyć transakcji"
+
+#: includes/WC_TpayGateways.php:215
+msgid "Use global values."
+msgstr "Użyj wartości globalnych."
+
+#: includes/WC_TpayGateways.php:213
+msgid "Use global values"
+msgstr "Użyj wartości globalnych"
+
+#: includes/helpers/GatewayHelper.php:233
+msgid "User insufficient funds / user authorization error"
+msgstr "Niewystarczające ilość środków / błąd autoryzacji"
+
+#: views/html/blik0.php:15
+msgid "Why don't I have to enter a code?"
+msgstr "Dlaczego nie musisz wpisywac kodu?"
+
+#: includes/WC_TpayGateways.php:140
+msgid "You will be redirected to tpay.com where you will enter your credit card details"
+msgstr "Zostaniesz przekierowany do strony tpay.com, gdzie podasz dane karty kredytowej"
+
+#: includes/WC_TpayGateways.php:183
+msgid "Your address for notifications"
+msgstr "Adres do notyfikacji"
+
+#: includes/TpaySettings.php:24
+msgid "Your tpay.com merchant ID. A number with at least four digits (can be five digits), e.g. 12345"
+msgstr "Twój ID merchanta w tpay.com. Numer składa się z kilku cyfr"
+
+#: includes/Tpay.php:64
+msgid "Hide bank selection"
+msgstr "Ukryj listę wyboru banku"
+
+#: includes/Tpay.php:66
+msgid "Redirection to the Tpay Transaction Panel, without the option of selecting a bank on the order page"
+msgstr "Bezpośrednie przekierowanie na Panel Transakcyjny Tpay, bez możliwości wybrania banku na stronie zamówienia"
+
+#: includes/Tpay.php:67
+msgid "Hide"
+msgstr "Schowaj"
+
+#: includes/helpers/GatewayHelper.php:149
+msgid "By paying,"
+msgstr "Płacąc,"
+
+#: includes/helpers/GatewayHelper.php:151
+msgid "you accept the terms and conditions."
+msgstr "akceptujesz warunki i postanowienia."
+
+#: includes/helpers/GatewayHelper.php:152
+msgid "The administrator of the personal data is Krajowy Integrator Płatności S.A., headquartered in Poznań."
+msgstr "Administratorem danych osobowych jest Krajowy Integrator Płatności S.A. z siedzibą w Poznaniu."
+
+#: includes/helpers/GatewayHelper.php:154
+msgid "Read the full text."
+msgstr "Przeczytaj cały tekst."
+
+msgid "Tiles"
+msgstr "Kafelki"
+
+msgid "Dropdown list"
+msgstr "Rozwijana lista"
+
+msgid "Read more"
+msgstr "Czytaj więcej"
+
+msgid "Read less"
+msgstr "Czytaj mniej"
+
+msgid "Tpay environment"
+msgstr "Środowisko Tpay"
+
+msgid "Displaying the list of payments"
+msgstr "Sposób wyświetlania płatności"
+
+msgid "Merchant email"
+msgstr "E-mail sprzedawcy"
+
+msgid "Transaction fee"
+msgstr "Opłata za transakcje"
+
+msgid "Tpay requires a WooCommerce plugin,"
+msgstr "Tpay wymaga wtyczki WooCommerce,"
+
+msgid "download it"
+msgstr "pobierz ją"
+
+msgid "Tax identifier field name"
+msgstr "Nazwa pola NIP"
+
+msgid "If you're added extra meta data including tax id to order - place here meta field name"
+msgstr "Jeśli dodałeś dodatkowe metadane, w tym identyfikator podatkowy do zamówienia - umieść tutaj nazwę pola meta"
+
+msgid "CRC number in Tpay"
+msgstr "Numer CRC w Tpay"
+
+msgid "Calculate the installment!"
+msgstr "Oblicz ratę!"
+
+msgid "Installments simulator"
+msgstr "Symulator rat Pekao"
+
+msgid "When the installment simulator is enabled, the merchant ID field must be filled in"
+msgstr "Przy włączonym symulatorze rat, należy uzupełnić pole ID merchanta"
+
+msgid "Installments simulator on product page"
+msgstr "Symulator rat na karcie produktu"
+
+msgid "Installments simulator on cart page"
+msgstr "Symulator rat w koszyku zakupowym"
+
+msgid "Installments simulator on checkout page"
+msgstr "Symulator rat na stronie zamówienia"
+
+msgid "Enable installments simulator on product page"
+msgstr "Włącz symulator rat na stronie produktu"
+
+msgid "Enable installments simulator on cart page"
+msgstr "Włącz symulator rat w koszyku"
+
+msgid "Enable installments simulator on checkout page"
+msgstr "Włącz symulator rat na stronie zamówienia"
+
+msgid "Easy ON-site"
+msgstr "Easy ON-site"
+
+msgid "To select multiple items hold CTRL button"
+msgstr "Żeby zaznaczyć wiele elementów przytrzymaj przycisk CTRL"
+
+msgid "Automatic order cancellation"
+msgstr "Automatyczne anulowanie zamówień"
+
+msgid "Cancelled automatically due to lack of payment"
+msgstr "Anulowane automatycznie z uwagi na brak płatności"
+
+msgid "When enabled once a day Your store will try to analyse orders in pending payment status and cancel those older than number of days specified in next configuration option"
+msgstr "Gdy włączone sklep raz dziennie podjmie próbę analizy zamówień w stanie oczekujące na opłacenie i anuluje te starsze niż liczba dni podana w kolejnym polu konfiguracji"
+
+msgid "Number of days"
+msgstr "Liczba dni"
+
+msgid "Successful payment status for virtual products"
+msgstr "Domyślny status po opłaceniu, dla produktów wirtualnych"
+
+msgid "Payment with Tpay"
+msgstr "Płatność z Tpay"
+
+msgid "Payment error, please try again."
+msgstr "Błąd płatności, spróbuj ponownie."
+
+msgid "Online payment"
+msgstr "Płatność online"
+
+msgid "Pay for your purchase with Tpay!"
+msgstr "Zapłać za zakupy z Tpay!"
+
+msgid "Confirm the payment in your bank's mobile app."
+msgstr "Potwierdź płatność w aplikacji mobilnej swojego banku."
+
+msgid "BLIK payment error, try paying online."
+msgstr "Błąd płatności BLIK, spróbuj zapłacić online."
+
+msgid "Payment completed successfully!"
+msgstr "Płatność zakończona sukcesem!"
+
+msgid "Thank you for using Tpay."
+msgstr "Dziękujemy za skorzystanie z usługi Tpay."
+
+msgid "Paying, you accept the"
+msgstr "Płacąc, akceptujesz "
+
+msgid "terms and conditions."
+msgstr "regulamin."
+
+msgid "The administrator of the personal data is Krajowy Integrator Płatności spółka akcyjna, based in Poznań."
+msgstr "Administratorem danych osobowych jest Krajowy Integrator Płatności spółka akcyjna z siedzibą w Poznaniu."
+
+msgid "Read the full content."
+msgstr "Czytaj więcej."
+
+msgid "What is BLIK Pay Later?"
+msgstr "Co to jest BLIK Płacę Później?"
+
+msgid "BLIK Pay Later is a deferred payment service for transactions ranging from 30 PLN to 4,000 PLN.<br/>You will receive the money for the sold goods immediately, while the Customer will have 30 days to make the payment.<br/><a href=\"https://www.blik.com/place-pozniej\" target=\"blank\">Learn more.</a>"
+msgstr "BLIK Płacę Później to usługa płatności odroczonych dla transakcji od 30 zł do 4 000 zł.<br/>Pieniądze za sprzedany towar dostaniesz od razu, a Klient będzie miał 30 dni na płatność.<br/><a href=\"https://www.blik.com/place-pozniej\" target=\"blank\">Dowiedz się więcej.</a>"
+
+msgid "Can't enable BLIK Pay Later?"
+msgstr "Nie możesz włączyć BLIK Płacę Póżniej?"
+
+msgid "Log in to the <a href=\"https://panel.tpay.com\" target=\"_blank\">Tpay Merchant Panel</a> and check if BLIK Pay Later is active.<br/>If the payment option is not enabled, activate it and then re-enable it in your store."
+msgstr "Zaloguj się do <a href=\"https://panel.tpay.com\" target=\"_blank\">Panelu Akceptanta Tpay</a> <br/>i sprawdź, czy masz aktywną płatność BLIK Płacę Później.<br/>Jeśli płatność nie jest włączona, aktywuj ją,<br/>a następnie uruchom ją ponownie w swoim sklepie. "
+
+msgid "Shop now with BLIK Pay Later and settle your payment within 30 days – all in your bank's app."
+msgstr "Z BLIK Płacę Później kupujesz teraz, a płacisz w ciągu 30 dni w aplikacji Twojego banku."
+
+msgid "Payment Gateway is already installed. Remove it before uploading a new version."
+msgstr "Plugin Płatności Tpay jest już zainstalowany. Usuń poprzednią wersję przed zainstalowaniem kolejnej."
+
+msgid "Failed to load payment channels. Please try again."
+msgstr "Błąd podczas pobierania kanałów płatności. Spróbuj ponownie."
+
+msgid "In order to use saved card on future orders You will have to be logged in."
+msgstr "Aby użyć zapisanej karty w kolejnych zamówieniach, należy być zalogowanym"
+
+msgid "If you offer customers traditional bank transfers (postal orders), set the transaction validity time to a minimum of 3 days. With a shorter timeframe, the order will be canceled before the funds are booked, and the customer's delayed payment will be automatically refunded. Alternatively, disable payment methods with extended processing times."
+msgstr "Uwaga! Jeśli udostępniasz klientom przelew tradycyjny (druczek), ustaw czas ważności transakcji na min. 3 dni. Przy krótszym czasie zamówienie zostanie anulowane przed zaksięgowaniem, a opóźniona wpłata klienta zostanie automatycznie zwrócona. Alternatywa: wyłącz metody płatności z wydłużonym czasem księgowania."
+
+msgid "Merchant ID"
+msgstr "ID sprzedawcy (Merchant ID)"
+
+msgid "Your login to the Tpay Merchant Panel (a number). Required to accept BLIK One-Click (alias) notifications."
+msgstr "Twój login do Panelu Akceptanta Tpay (liczba). Wymagany do przyjmowania powiadomień BLIK One-Click (aliasów)."
+
+msgid "Tpay: Merchant ID must be a positive integer. The previous value has been kept."
+msgstr "Tpay: ID sprzedawcy (Merchant ID) musi być dodatnią liczbą całkowitą. Pozostawiono poprzednią wartość."
+
+msgid "Tpay:"
+msgstr "Tpay:"
+
+msgid "the Merchant ID (your login to the Tpay Merchant Panel) is not set. Fill it in, otherwise BLIK One-Click (BLIK alias) notifications from Tpay will be rejected."
+msgstr "nie ustawiono ID sprzedawcy (Merchant ID), czyli Twojego loginu do Panelu Akceptanta Tpay. Uzupełnij je, w przeciwnym razie powiadomienia BLIK One-Click (aliasy BLIK) z Tpay będą odrzucane."
+
+msgid "Go to Tpay settings"
+msgstr "Przejdź do ustawień Tpay"
+
+msgid "Tpay: invalid RSA key format (only the Base64 key from the Merchant Panel is allowed). The previous value has been kept."
+msgstr "Tpay: nieprawidłowy format klucza RSA (dozwolony jest tylko klucz Base64 z Panelu Akceptanta). Pozostawiono poprzednią wartość."
+
+#. translators: 1: Tpay transaction title, 2: order status
+#, php-format
+msgid "Tpay: payment confirmation %1$s received for an order that is already paid or refunded (status: %2$s). The order status was not changed - please verify the payment manually."
+msgstr "Tpay: otrzymano potwierdzenie płatności %1$s dla zamówienia, które jest już opłacone lub zwrócone (status: %2$s). Status zamówienia nie został zmieniony - zweryfikuj płatność ręcznie."
+
+#. translators: %s: Tpay transaction title
+#, php-format
+msgid "Tpay: refund (chargeback) %s received for a transaction that did not pay this order (e.g. a duplicate payment). The order status was not changed."
+msgstr "Tpay: otrzymano zwrot (chargeback) %s dla transakcji, która nie opłaciła tego zamówienia (np. podwójnej wpłaty). Status zamówienia nie został zmieniony."
